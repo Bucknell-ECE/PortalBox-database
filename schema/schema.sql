@@ -41,7 +41,6 @@ CREATE TABLE card_types (
 INSERT INTO card_types(id, name) VALUES
 	(1, "shutdown"),
 	(2, "proxy"),
-	(3, "training"),
 	(4, "user");
 
 
@@ -319,19 +318,6 @@ CREATE TABLE equipment (
 );
 
 
--- List of Training cards...
---   Associate a piece of equipment to a card, forming the
---   Equipment::training_cards relationship
-CREATE TABLE equipment_type_x_cards (
-	id INT UNSIGNED AUTO_INCREMENT NOT NULL,
-	equipment_type_id INT UNSIGNED NOT NULL,
-	card_id BIGINT(20) UNSIGNED NOT NULL,
-	PRIMARY KEY(id),
-	FOREIGN KEY equipment_type_x_cards_equipment_type_id (equipment_type_id) REFERENCES equipment_types (id),
-	FOREIGN KEY equipment_type_x_cards_card_id (card_id) REFERENCES cards (id) ON UPDATE CASCADE
-);
-
-
 -- List of equipment that is in use
 --   Easy to reset `DELETE FROM in_use;`
 CREATE TABLE in_use (
@@ -542,4 +528,4 @@ CREATE TABLE badge_rules_x_equipment_types (
 	FOREIGN KEY badge_rules_x_equipment_types_badge_rule_id (badge_rule_id) REFERENCES badge_rules (id) ON DELETE CASCADE
 );
 
-INSERT INTO schema_versioning(version, comment) VALUES ("2.12.0", "Database created");
+INSERT INTO schema_versioning(version, comment) VALUES ("2.13.0", "Database created");
